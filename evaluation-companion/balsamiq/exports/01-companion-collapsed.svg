@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="768" viewBox="0 0 1366 768">
+  <rect width="1366" height="768" fill="#fff"/>
+  <rect width="1366" height="48" fill="#f0f0f0" stroke="#999" stroke-width="2"/>
+  <text x="24" y="30" font-family="Comic Sans MS,cursive" font-size="14" fill="#333">[Logo]  Search&</text>
+  <rect x="0" y="48" width="1254" height="720" fill="#fff" stroke="#ccc" stroke-width="2"/>
+  <text x="32" y="100" font-family="Comic Sans MS,cursive" font-size="18" fill="#333">Answer title  research synthesis</text>
+  <rect x="32" y="120" width="680" height="180" fill="#fff" stroke="#bbb" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="48" y="160" font-family="Comic Sans MS,cursive" font-size="14" fill="#333">Main answer (max 680px). Citations [1][2].</text>
+  <rect x="1254" y="48" width="56" height="720" fill="#e8e8e8" stroke="#999" stroke-width="2"/>
+  <rect x="1262" y="72" width="40" height="40" fill="#cce5ff" stroke="#0B66FF" stroke-width="2"/>
+  <text x="1268" y="96" font-family="Comic Sans MS,cursive" font-size="10" fill="#333">Eval</text>
+  <text x="24" y="752" font-size="11" fill="#888" font-family="sans-serif">Screen 1: Companion collapsed · 1366×768</text>
+</svg>

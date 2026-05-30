@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evaluation Companion — Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Perplexity — Evaluation Companion (prototype)</h1>
+    <label for="scenario-select" class="sr-only">Test scenario</label>
+    <select id="scenario-select" class="scenario-select" aria-label="Test scenario">
+      <optgroup label="Test tasks">
+        <option value="research">Research synthesis verification</option>
+        <option value="code">Code explanation verification</option>
+        <option value="resume">Resume bullet selection and tailoring</option>
+      </optgroup>
+      <optgroup label="Edge cases">
+        <option value="edge_conflict">Conflicting sources (3 vs 1)</option>
+        <option value="edge_reasoning">Incomplete reasoning chain</option>
+        <option value="edge_overconfident">Overconfident AI response</option>
+        <option value="edge_medical">Domain expertise — medical</option>
+      </optgroup>
+    </select>
+  </header>
+
+  <div id="layout" class="layout">
+    <main class="answer-region" id="main-answer">
+      <div class="answer-inner">
+        <h2 id="answer-title">Answer</h2>
+        <article class="answer-body" id="answer-body" aria-live="polite"></article>
+        <div class="edit-toolbar">
+          <button type="button" class="btn" id="btn-edit-answer">Edit answer</button>
+          <button type="button" class="btn btn-ghost" id="btn-version-history">Version history</button>
+          <span class="unsaved-dot" id="unsaved-dot" aria-label="Unsaved changes" title="Unsaved changes"></span>
+        </div>
+      </div>
+    </main>
+
+    <nav class="rail" aria-label="Side tools">
+      <button type="button" class="rail-btn" id="rail-eval" aria-pressed="false" aria-controls="companion" aria-label="Open evaluation companion">
+        Eval
+      </button>
+      <button type="button" class="rail-btn" aria-label="Sources (placeholder)" disabled>Src</button>
+    </nav>
+  </div>
+
+  <aside
+    id="companion"
+    class="companion"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="companion-title"
+    hidden
+  >
+    <div class="companion-header">
+      <h2 id="companion-title">Evaluation</h2>
+      <button type="button" class="btn btn-ghost" id="close-companion" aria-label="Close evaluation companion">Close</button>
+    </div>
+
+    <div class="companion-scroll">
+      <div id="view-overview">
+        <p class="dimension-hint">Review dimensions separately — no single confidence score.</p>
+        <div id="edge-alert-slot"></div>
+        <div class="badges" id="badges" role="group" aria-label="Evaluation dimensions"></div>
+        <div id="accordion-panel" class="accordion-panel" role="region" aria-live="polite">
+          <div class="accordion-inner" id="accordion-content"></div>
+        </div>
+
+        <section class="concern-section" id="concern-section">
+          <h3 class="section-label">What concerns you most?</h3>
+          <div class="concern-tiles" id="concern-tiles" role="radiogroup" aria-label="Primary concern"></div>
+        </section>
+
+        <div class="concern-tile view-hidden" id="legacy-concern" role="status">
+          <h3>Top concern</h3>
+          <p id="concern-text"></p>
+        </div>
+
+        <div class="eval-note">
+          <div class="eval-note-header">
+            <label for="eval-note">Evaluation note</label>
+            <span class="autosave-status" id="autosave-status" aria-live="polite"></span>
+          </div>
+          <div class="visibility-toggle" role="group" aria-label="Note visibility">
+            <button type="button" class="vis-btn is-active" id="vis-private" aria-pressed="true">Private</button>
+            <button type="button" class="vis-btn" id="vis-team" aria-pressed="false">Team</button>
+          </div>
+          <textarea id="eval-note" placeholder="What did you verify? What remains open?"></textarea>
+        </div>
+
+        <div id="overconfidence-banner" class="overconfidence-banner" hidden>
+          This task may have high impact. Review uncertainties and sign off before acting on the answer.
+        </div>
+      </div>
+
+      <div id="view-deep-dive" class="deep-dive view-hidden">
+        <div class="companion-header" style="border:0;padding-top:0">
+          <button type="button" class="btn btn-ghost" id="back-overview">← Back to overview</button>
+        </div>
+        <p id="search-status" class="search-status" aria-live="polite"></p>
+        <div class="provenance-list" id="provenance-list" aria-label="Source provenance"></div>
+
+        <div id="conflict-card" class="conflict-card" hidden>
+          <h3>Conflicting sources</h3>
+          <p>Sources disagree on study count. Compare reputation before accepting either claim.</p>
+          <button type="button" class="btn" id="btn-consensus">View consensus</button>
+        </div>
+        <div id="consensus-panel" class="consensus-panel" hidden></div>
+
+        <button type="button" class="cot-toggle" id="cot-toggle" aria-expanded="false">▶ Show reasoning trace</button>
+        <div id="cot-panel" class="cot-panel view-hidden" aria-label="Reasoning trace"></div>
+
+        <h3 class="section-label" style="margin:16px 16px 8px">Alternatives considered</h3>
+        <div class="alt-card alt-card--diverge" id="alt-a">
+          <strong>Alt A — smaller effect</strong>
+          <span class="diverge-tag">Diverges on magnitude</span>
+          Rejected: lower fit to cited meta-analysis.
+        </div>
+        <div class="alt-card" id="alt-b">
+          <strong>Alt B — single mega-study</strong>
+          Partial: not ruled out; needs follow-up.
+        </div>
+
+        <div style="padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary sign-off" id="btn-sign-off" hidden>Sign off for high impact</button>
+          <button type="button" class="btn">Add follow-up</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="companion-footer" id="companion-footer">
+      <p class="footer-label">Adaptive actions</p>
+      <div class="adaptive-grid">
+        <button type="button" class="btn btn-primary" id="btn-deep-dive">Deep dive</button>
+        <button type="button" class="btn" id="btn-find-sources">Find sources</button>
+        <button type="button" class="btn" id="btn-show-alternatives">Show alternatives</button>
+        <button type="button" class="btn" id="btn-flag-review">Flag for review</button>
+      </div>
+      <div class="footer-secondary">
+        <button type="button" class="btn" id="btn-calibrate">Calibrate</button>
+        <button type="button" class="btn" id="btn-export">Export (opt-in)</button>
+      </div>
+    </footer>
+  </aside>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden role="presentation">
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <h2 id="modal-title">Confidence calibration</h2>
+      <p style="font-size:14px;color:var(--neutral500);margin-bottom:16px">
+        Quick check — helps you calibrate over time. Responses are anonymized and opt-in only.
+      </p>
+      <fieldset class="modal-options">
+        <legend class="sr-only">How confident are you in your judgment of this answer?</legend>
+        <label><input type="radio" name="cal" value="low" id="calibration-q" /> Not confident — I need more sources</label>
+        <label><input type="radio" name="cal" value="medium" /> Somewhat confident — key claims checked</label>
+        <label><input type="radio" name="cal" value="high" /> Confident — I would act on this with caveats</label>
+      </fieldset>
+      <label style="display:flex;gap:8px;margin-bottom:16px;font-size:14px;cursor:pointer">
+        <input type="checkbox" id="telemetry-opt-in" />
+        Share anonymized calibration data (opt-in)
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn" id="modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="modal-submit">Record</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="edge-scenarios.js"></script>
+  <script src="edge-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

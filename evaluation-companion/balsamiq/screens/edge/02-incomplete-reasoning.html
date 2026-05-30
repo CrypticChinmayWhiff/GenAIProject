@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edge 02 — Incomplete reasoning (lo-fi)</title>
+  <link rel="stylesheet" href="../../shared/wireframe.css" />
+  <link rel="stylesheet" href="../../shared/edge-wireframe.css" />
+</head>
+<body>
+  <div class="top-bar"><div class="logo">[Logo]</div><div class="search">Search…</div></div>
+  <div class="main-area">
+    <div class="answer-col" style="max-width:950px;">
+      <h1>Answer — conclusion without steps</h1>
+      <div class="answer-body"><p>Therefore the policy will reduce costs by 20%…</p></div>
+    </div>
+    <div class="rail"><div class="rail-btn active">Eval</div></div>
+    <aside class="companion">
+      <div class="companion-header"><strong>Evaluation</strong><span>[×]</span></div>
+      <div class="edge-panel reasoning">
+        <div class="edge-title">⚠️ Reasoning Gap</div>
+        <p>"Answer jumps from <strong>A</strong> to <strong>C</strong> without explaining <strong>B</strong>"</p>
+        <div class="edge-breakdown">
+          <strong>What's missing</strong>
+          <ul>
+            <li>How source data → conclusion</li>
+            <li>Assumptions in the inference</li>
+          </ul>
+        </div>
+        <p><strong>Impact:</strong> You might miss whether the logic actually holds</p>
+        <div class="edge-actions">
+          <span class="wf-btn">Ask Perplexity to show reasoning</span>
+          <span class="wf-btn">I'll evaluate anyway</span>
+        </div>
+      </div>
+      <div class="badge-row"><span class="badge" data-type="gaps">○ Gaps (1)</span></div>
+    </aside>
+  </div>
+  <div class="screen-title">Edge 02: Incomplete reasoning chain · lo-fi</div>
+</body>
+</html>

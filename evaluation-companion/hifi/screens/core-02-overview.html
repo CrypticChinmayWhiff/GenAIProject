@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hi-fi — Companion overview</title>
+  <link rel="stylesheet" href="../shared/hifi.css" />
+</head>
+<body class="hifi-frame">
+  <div class="hifi-shell">
+    <header class="hifi-header">
+      <span class="brand">Perplexity</span>
+      <div class="search">Summarize 2024 meta-analysis…</div>
+    </header>
+    <div class="hifi-body">
+      <main class="hifi-answer" style="max-width:950px">
+        <h1>Effects of intervention X</h1>
+        <div class="hifi-answer-card"><p>Moderate effect sizes (d≈0.42)…</p></div>
+      </main>
+      <div class="hifi-rail"><span>Eval</span></div>
+      <aside class="hifi-companion">
+        <div class="hifi-companion-head"><span>Evaluation</span><span style="font-weight:400;color:var(--neutral500)">Close</span></div>
+        <div class="hifi-companion-scroll">
+          <p class="hifi-hint">Quality signals — expand any badge for a short rationale.</p>
+          <div class="signal-grid">
+            <button type="button" class="signal-badge signal-badge--strengths is-expanded" aria-expanded="true">
+              <span class="signal-badge__icon">✓</span>
+              <span class="signal-badge__label">Strengths</span>
+            </button>
+            <button type="button" class="signal-badge signal-badge--uncertainties" aria-expanded="false">
+              <span class="signal-badge__icon">?</span>
+              <span class="signal-badge__label">Uncertainties</span>
+            </button>
+            <button type="button" class="signal-badge signal-badge--gaps" aria-expanded="false">
+              <span class="signal-badge__icon">○</span>
+              <span class="signal-badge__label">Gaps</span>
+            </button>
+            <button type="button" class="signal-badge signal-badge--assumptions" aria-expanded="false">
+              <span class="signal-badge__icon">~</span>
+              <span class="signal-badge__label">Assumptions</span>
+            </button>
+          </div>
+          <p class="signal-rationale">Cites multiple peer-reviewed studies with reported effect sizes.</p>
+
+          <section class="hifi-section">
+            <h3 class="hifi-section-title">What concerns you most?</h3>
+            <div class="concern-tiles-hifi">
+              <button type="button" class="concern-tile-btn is-selected">Source disagreement</button>
+              <button type="button" class="concern-tile-btn">Missing reasoning step</button>
+              <button type="button" class="concern-tile-btn">Sounds too definitive</button>
+            </div>
+          </section>
+
+          <section class="hifi-section">
+            <h3 class="hifi-section-title">Adaptive actions</h3>
+            <div class="adaptive-grid">
+              <button type="button" class="btn-hifi btn-hifi--primary">Deep dive</button>
+              <button type="button" class="btn-hifi">Find sources</button>
+              <button type="button" class="btn-hifi">Show alternatives</button>
+              <button type="button" class="btn-hifi">Flag for review</button>
+            </div>
+          </section>
+
+          <section class="hifi-section">
+            <div class="note-header">
+              <h3 class="hifi-section-title">Evaluation note</h3>
+              <span class="autosave-status">Saved</span>
+            </div>
+            <div class="visibility-toggle" role="group" aria-label="Note visibility">
+              <button type="button" class="vis-btn is-active">Private</button>
+              <button type="button" class="vis-btn">Team</button>
+            </div>
+            <textarea class="eval-textarea" rows="3" placeholder="What did you verify? What remains open?"></textarea>
+          </section>
+        </div>
+        <footer class="hifi-companion-foot">
+          <button type="button" class="btn-hifi">Calibrate</button>
+          <button type="button" class="btn-hifi">Export (opt-in)</button>
+        </footer>
+      </aside>
+    </div>
+  </div>
+  <p class="hifi-label">Hi-fi · Core 02: Overview · 360px panel</p>
+</body>
+</html>

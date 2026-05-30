@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="768" viewBox="0 0 1366 768">
+  <rect width="1366" height="768" fill="#fff"/>
+  <rect x="0" y="48" width="950" height="720" fill="#f5f5f5" stroke="#ccc"/>
+  <text x="32" y="100" font-family="Comic Sans MS,cursive" font-size="18" fill="#999">Answer (dimmed)</text>
+  <rect x="1006" y="48" width="360" height="720" fill="#fafafa" stroke="#333" stroke-width="2"/>
+  <text x="1024" y="88" font-family="Comic Sans MS,cursive" font-size="14">ê Back ∑ Uncertainties ∑ Adaptive Search</text>
+  <text x="1024" y="108" font-size="11" fill="#666">ETA ~12s ∑ streaming</text>
+  <rect x="1024" y="120" width="320" height="40" fill="#fff" stroke="#aaa"/><text x="1032" y="145" font-size="11">[1] arxiv.org ∑ High rep</text>
+  <rect x="1024" y="168" width="320" height="40" fill="#fff" stroke="#aaa"/><text x="1032" y="193" font-size="11">[2] blog ∑ conflicts [1]</text>
+  <rect x="1024" y="220" width="320" height="56" fill="#fff5f5" stroke="#c00" stroke-width="3"/><text x="1032" y="250" font-size="12" font-weight="bold">Conflict card ∑ View consensus</text>
+  <rect x="1024" y="290" width="320" height="48" fill="#f5f5f5" stroke="#888"/><text x="1032" y="318" font-size="11">Alt A  rejected</text>
+  <rect x="1024" y="346" width="320" height="48" fill="#f5f5f5" stroke="#888"/><text x="1032" y="374" font-size="11">Alt B  partial</text>
+  <text x="24" y="752" font-size="11" fill="#888" font-family="sans-serif">Screen 3: Companion deep dive ∑ 1366◊768</text>
+</svg>

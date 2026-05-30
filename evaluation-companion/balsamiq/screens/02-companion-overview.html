@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>02 — Companion overview</title>
+  <link rel="stylesheet" href="../shared/wireframe.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="logo">[Logo]</div>
+    <div class="search">Search…</div>
+  </div>
+  <div class="main-area">
+    <div class="answer-col with-panel">
+      <h1>Answer title</h1>
+      <div class="answer-body"><p>Answer excerpt (max 680px)…</p></div>
+      <p style="margin-top:8px;font-size:11px;">[Edit answer] → inline diff + version history</p>
+    </div>
+    <div class="rail"><div class="rail-btn active">Eval</div><div class="rail-btn">Src</div></div>
+    <aside class="companion" aria-label="Evaluation Companion">
+      <div class="companion-header"><strong>Evaluation</strong><span>[×] 200ms slide</span></div>
+      <p style="padding:6px 16px;font-size:10px;color:#666;">Multi-dimensional signals — no single score</p>
+
+      <div class="signal-row">
+        <div class="signal-badge expanded">✓ Strengths<br/><span style="font-size:8px">Cites multiple studies</span></div>
+        <div class="signal-badge">? Uncert.</div>
+        <div class="signal-badge">○ Gaps</div>
+        <div class="signal-badge">~ Assump.</div>
+      </div>
+
+      <div class="wf-block">
+        <div class="wf-label">What concerns you most?</div>
+        <div class="concern-tiles">
+          <div class="concern-tile-wf selected">Source disagreement</div>
+          <div class="concern-tile-wf">Missing reasoning step</div>
+          <div class="concern-tile-wf">Sounds too definitive</div>
+        </div>
+      </div>
+
+      <div class="wf-block">
+        <div class="wf-label">Adaptive actions</div>
+        <div class="adaptive-row">
+          <span class="wf-btn">Deep dive</span>
+          <span class="wf-btn">Find sources</span>
+          <span class="wf-btn">Show alternatives</span>
+          <span class="wf-btn">Flag for review</span>
+        </div>
+      </div>
+
+      <div class="wf-block">
+        <div class="wf-label">Evaluation note · autosave · [Private|Team]*</div>
+        <div class="wf-textarea"></div>
+        <p style="font-size:9px;color:#c00;">*Team = consent required</p>
+      </div>
+
+      <div style="padding:10px 16px;border-top:2px solid #ccc;">
+        <span class="wf-btn">Calibrate</span>
+        <span class="wf-btn">Export (opt-in)</span>
+      </div>
+    </aside>
+  </div>
+  <div class="annotation" style="top:140px;right:380px;">Badge 88×36 · expand 150ms rationale</div>
+  <div class="annotation" style="top:320px;right:40px;">Concern tiles · single-select</div>
+  <div class="screen-title">Screen 2: Companion overview · 1366×768</div>
+</body>
+</html>

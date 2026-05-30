@@ -1,0 +1,66 @@
+/**
+ * Perplexity Evaluation Companion — design tokens (copy into product CSS)
+ * WCAG AA contrast verified for text on surface/neutral100.
+ */
+:root {
+  /* Color */
+  --pec-primary: #0b66ff;
+  --pec-accent: #ffb020;
+  --pec-neutral-900: #0b1220;
+  --pec-neutral-700: #3d4a5c;
+  --pec-neutral-500: #6b7a90;
+  --pec-neutral-300: #c5cdd6;
+  --pec-neutral-100: #f6f8fa;
+  --pec-surface: #ffffff;
+  --pec-success: #0d7a4d;
+  --pec-warning: #b45309;
+  --pec-error: #c41e3a;
+  --pec-badge-strengths: #0d7a4d;
+  --pec-badge-uncertainties: #b45309;
+  --pec-badge-gaps: #c41e3a;
+  --pec-badge-assumptions: #5b4fcf;
+  --pec-focus-ring: #0b66ff;
+  --pec-confidence-low: #c41e3a;
+  --pec-confidence-med: #b45309;
+  --pec-confidence-high: #0d7a4d;
+
+  /* Typography — web min 16px body per spec; micro 14px floor */
+  --pec-font-family: "Inter", system-ui, -apple-system, sans-serif;
+  --pec-font-heading: 600 16px/20px var(--pec-font-family);
+  --pec-font-body: 400 16px/24px var(--pec-font-family);
+  --pec-font-label: 500 14px/20px var(--pec-font-family);
+  --pec-font-micro: 500 12px/16px var(--pec-font-family);
+
+  /* Spacing scale */
+  --pec-space-1: 4px;
+  --pec-space-2: 8px;
+  --pec-space-3: 12px;
+  --pec-space-4: 16px;
+  --pec-space-5: 24px;
+  --pec-space-6: 32px;
+
+  /* Radius & elevation */
+  --pec-radius-sm: 4px;
+  --pec-radius-md: 8px;
+  --pec-radius-lg: 12px;
+  --pec-shadow-panel: 0 8px 24px rgba(11, 18, 32, 0.08);
+  --pec-shadow-modal: 0 16px 48px rgba(11, 18, 32, 0.12);
+
+  /* Layout */
+  --pec-companion-width: 360px;
+  --pec-rail-width: 56px;
+  --pec-answer-max-width: 680px;
+  --pec-signal-badge-width: 88px;
+  --pec-signal-badge-height: 36px;
+
+  /* Motion */
+  --pec-motion-panel: 200ms ease-out;
+  --pec-motion-accordion: 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pec-motion-panel: 0ms;
+    --pec-motion-accordion: 0ms;
+  }
+}

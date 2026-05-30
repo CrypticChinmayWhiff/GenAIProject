@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hi-fi — Companion deep dive</title>
+  <link rel="stylesheet" href="../shared/hifi.css" />
+</head>
+<body class="hifi-frame">
+  <div class="hifi-shell">
+    <header class="hifi-header"><span class="brand">Perplexity</span><div class="search">…</div></header>
+    <div class="hifi-body">
+      <main class="hifi-answer" style="opacity:0.75;max-width:950px"><h1>Answer</h1><div class="hifi-answer-card"><p>…</p></div></main>
+      <div class="hifi-rail"><span>Eval</span></div>
+      <aside class="hifi-companion">
+        <div class="hifi-companion-head"><span style="color:var(--primary)">← Overview</span><span style="font-weight:400;color:var(--neutral500)">Close</span></div>
+        <div class="hifi-companion-scroll">
+          <p class="search-eta">Finding sources… ETA ~12s</p>
+
+          <section class="hifi-section">
+            <h3 class="hifi-section-title">Provenance map</h3>
+            <article class="prov-map-row">
+              <p class="prov-claim"><strong>Claim:</strong> Effect size d=0.42</p>
+              <p class="prov-meta">Meta-analysis · <span class="conf-pill conf-pill--high">High</span></p>
+              <p class="prov-snippet">"Twelve studies pooled; moderate heterogeneity…"</p>
+            </article>
+            <article class="prov-map-row prov-map-row--skeleton" aria-busy="true"></article>
+          </section>
+
+          <section class="conflict-block">
+            <h3>Conflicting sources</h3>
+            <p>Sample size differs across sources. Compare reputation before deciding.</p>
+            <button type="button" class="btn-hifi">View consensus</button>
+          </section>
+
+          <button type="button" class="cot-toggle">▶ Show reasoning trace</button>
+
+          <section class="hifi-section">
+            <h3 class="hifi-section-title">Alternatives considered</h3>
+            <div class="alt-card-hifi alt-card-hifi--diverge">
+              <strong>Alt A — smaller effect</strong>
+              <span class="diverge-tag">Diverges on magnitude</span>
+              <p>Rejected: weaker fit to cited meta-analysis.</p>
+            </div>
+            <div class="alt-card-hifi">
+              <strong>Alt B — single mega-study</strong>
+              <p>Partial: not ruled out; needs follow-up.</p>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="hifi-label">Hi-fi · Core 03: Deep dive · provenance + CoT on demand</p>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evaluation Companion — Wireframes (lo-fi)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 24px; color: #1a1a1a; }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    p.sub { color: #555; margin-bottom: 24px; }
+    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: #666; margin: 28px 0 12px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: 10px; }
+    a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border: 2px solid #ccc; border-radius: 8px;
+      text-decoration: none; color: #0b66ff; font-weight: 600; background: #fafafa;
+    }
+    a:hover { background: #f0f4ff; border-color: #0b66ff; }
+    .meta { font-size: 12px; font-weight: 400; color: #666; }
+    .tag { font-size: 11px; background: #eee; padding: 2px 8px; border-radius: 4px; color: #333; }
+    footer { margin-top: 32px; font-size: 14px; }
+    footer a { display: inline; padding: 0; border: none; background: none; }
+  </style>
+</head>
+<body>
+  <h1>Lo-fi wireframes</h1>
+  <p class="sub">Balsamiq-style HTML at 1366×768. Open any screen full-size for review or PNG export.</p>
+
+  <h2>Core (required)</h2>
+  <ul>
+    <li>
+      <a href="screens/01-companion-collapsed.html">
+        <span>01 — Companion collapsed</span>
+        <span class="tag">1366×768</span>
+      </a>
+      <p class="meta">Answer column + 56px rail; panel hidden.</p>
+    </li>
+    <li>
+      <a href="screens/02-companion-overview.html">
+        <span>02 — Companion overview</span>
+        <span class="tag">1366×768</span>
+      </a>
+      <p class="meta">360px panel: signals 88×36, concern tiles, adaptive actions, note.</p>
+    </li>
+    <li>
+      <a href="screens/03-companion-deep-dive.html">
+        <span>03 — Companion deep dive</span>
+        <span class="tag">1366×768</span>
+      </a>
+      <p class="meta">Provenance map, conflict, reasoning trace (collapsed), alternatives.</p>
+    </li>
+    <li>
+      <a href="screens/04-calibration-modal.html">
+        <span>04 — Calibration modal (overlay)</span>
+        <span class="tag">1366×768</span>
+      </a>
+      <p class="meta">Micro-quiz + telemetry opt-in over overview.</p>
+    </li>
+  </ul>
+
+  <h2>Edge cases (optional)</h2>
+  <ul>
+    <li><a href="screens/edge/01-conflicting-sources.html"><span>Edge 01 — Conflicting sources</span></a></li>
+    <li><a href="screens/edge/02-incomplete-reasoning.html"><span>Edge 02 — Incomplete reasoning</span></a></li>
+    <li><a href="screens/edge/03-overconfident-response.html"><span>Edge 03 — Overconfident AI</span></a></li>
+    <li><a href="screens/edge/04-domain-expertise.html"><span>Edge 04 — Domain expertise</span></a></li>
+  </ul>
+
+  <h2>Review all at once</h2>
+  <ul>
+    <li><a href="review-grid.html"><span>Wireframe grid (all core screens)</span><span class="tag">Scroll</span></a></li>
+  </ul>
+
+  <footer>
+    <p><a href="README.md">Widget mapping README</a> · <a href="../hifi/index.html">Hi-fi screens</a> · <a href="../prototype/index.html">Interactive prototype</a></p>
+    <p class="meta" style="margin-top:12px">PNG export: <code>node export-screenshots.mjs</code> in this folder.</p>
+  </footer>
+</body>
+</html>

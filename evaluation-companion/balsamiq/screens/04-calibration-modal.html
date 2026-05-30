@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>04 — Calibration modal (lo-fi)</title>
+  <link rel="stylesheet" href="../shared/wireframe.css" />
+  <style>
+    .scrim { position: absolute; inset: 48px 0 0 0; background: rgba(0,0,0,0.25); z-index: 5; }
+    .modal-wf {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      padding: 20px;
+      border: 3px solid #333;
+      background: #fff;
+      z-index: 10;
+      font-size: 12px;
+    }
+    .modal-wf h2 { margin-bottom: 12px; font-size: 16px; }
+    .modal-wf label { display: block; margin: 8px 0; }
+    .main-area { position: relative; }
+  </style>
+</head>
+<body>
+  <div class="top-bar"><div class="logo">[Logo]</div><div class="search">Search…</div></div>
+  <div class="main-area">
+    <div class="scrim"></div>
+    <div class="modal-wf" role="dialog">
+      <h2>Confidence calibration</h2>
+      <p style="margin-bottom:12px;color:#666;">Quick check — opt-in telemetry below.</p>
+      <label><input type="radio" name="c" /> Not confident — need more sources</label>
+      <label><input type="radio" name="c" /> Somewhat confident — key claims checked</label>
+      <label><input type="radio" name="c" /> Confident — would act with caveats</label>
+      <label style="margin-top:12px;border-top:1px dashed #999;padding-top:8px;">
+        <input type="checkbox" /> Share anonymized calibration data (opt-in)
+      </label>
+      <div style="margin-top:16px;">
+        <span class="wf-btn">Cancel</span>
+        <span class="wf-btn">Record</span>
+      </div>
+    </div>
+    <div class="answer-col with-panel" style="opacity:0.5;">
+      <h1>Answer (dimmed)</h1>
+      <div class="answer-body"><p>Background while modal open…</p></div>
+    </div>
+    <div class="rail"><div class="rail-btn active">Eval</div></div>
+    <aside class="companion" style="opacity:0.5;">
+      <div class="companion-header"><strong>Evaluation</strong></div>
+      <div class="signal-row">
+        <div class="signal-badge">✓ Strengths</div>
+        <div class="signal-badge">? Uncert.</div>
+      </div>
+    </aside>
+  </div>
+  <div class="annotation" style="top:120px;left:200px;">Focus trap in modal · Esc closes</div>
+  <div class="screen-title">Screen 4: Calibration modal overlay · 1366×768</div>
+</body>
+</html>

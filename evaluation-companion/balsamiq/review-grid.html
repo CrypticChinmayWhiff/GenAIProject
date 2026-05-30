@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All core wireframes — review grid</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #e5e5e5; font-family: system-ui, sans-serif; }
+    h1 { font-size: 18px; margin-bottom: 16px; }
+    .grid { display: flex; flex-direction: column; gap: 32px; align-items: center; }
+    .frame-wrap { background: #fff; padding: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .frame-wrap h2 { font-size: 14px; margin: 0 0 8px; color: #333; }
+    iframe { width: 1366px; height: 768px; border: 2px solid #999; transform: scale(0.45); transform-origin: top left; margin-bottom: -420px; }
+    .scaled { width: 615px; height: 346px; overflow: hidden; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Core wireframes — scaled preview (45%)</h1>
+  <div class="grid">
+    <div class="frame-wrap">
+      <h2>01 — Collapsed</h2>
+      <div class="scaled"><iframe src="screens/01-companion-collapsed.html" title="01 collapsed"></iframe></div>
+    </div>
+    <div class="frame-wrap">
+      <h2>02 — Overview</h2>
+      <div class="scaled"><iframe src="screens/02-companion-overview.html" title="02 overview"></iframe></div>
+    </div>
+    <div class="frame-wrap">
+      <h2>03 — Deep dive</h2>
+      <div class="scaled"><iframe src="screens/03-companion-deep-dive.html" title="03 deep dive"></iframe></div>
+    </div>
+    <div class="frame-wrap">
+      <h2>04 — Calibration modal</h2>
+      <div class="scaled"><iframe src="screens/04-calibration-modal.html" title="04 modal"></iframe></div>
+    </div>
+  </div>
+  <p><a href="index.html">← Wireframe index</a></p>
+</body>
+</html>
