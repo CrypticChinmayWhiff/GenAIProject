@@ -1,5 +1,22 @@
 # Shareable links — Evaluation Companion
 
+**Repository:** https://github.com/CrypticChinmayWhiff/GenAIProject
+
+### Live preview (no GitHub Pages setup) — share with friends
+
+| Page | Preview link |
+|------|----------------|
+| Lo-fi | https://htmlpreview.github.io/?https://raw.githubusercontent.com/CrypticChinmayWhiff/GenAIProject/main/evaluation-companion/balsamiq/index.html |
+| Hi-fi | https://htmlpreview.github.io/?https://raw.githubusercontent.com/CrypticChinmayWhiff/GenAIProject/main/evaluation-companion/hifi/index.html |
+| Prototype | https://htmlpreview.github.io/?https://raw.githubusercontent.com/CrypticChinmayWhiff/GenAIProject/main/evaluation-companion/prototype/index.html |
+
+### GitHub Pages (optional, cleaner URLs)
+
+Repo **Settings → Pages →** Deploy from branch `main`, folder `/` (root).  
+Then use: `https://crypticchinmaywhiff.github.io/GenAIProject/evaluation-companion/prototype/index.html`
+
+---
+
 ## Important
 
 Links that start with `file://` **only work on your computer** (same path). Friends cannot open them unless you **host the folder on the web**.
